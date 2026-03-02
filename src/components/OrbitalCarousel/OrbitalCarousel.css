@@ -1,0 +1,291 @@
+:root {
+  --orbit-color: #FFC1CF;
+  --accent-color: #F00037;
+  --bg-color: #fff1f3;
+  --circle-bg: #FFC1CF;
+  --avatar-size: 48px;
+}
+
+.orbital-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 1rem;
+}
+
+@media (max-width: 768px) {
+  .orbital-container {
+    padding: 2rem 1rem;
+  }
+}
+
+.carousel-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Changed from column-reverse to put carousel on top */
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+@media (min-width: 1280px) {
+  .carousel-layout {
+    flex-direction: row;
+    margin-left: 5rem;
+  }
+}
+
+/* The visual container needs to be large enough for the -247px offsets */
+.carousel-visual {
+  position: relative;
+  width: 600px;
+  /* Approx 37.5rem to fit avatar offsets */
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .carousel-visual {
+    transform: scale(0.6);
+    /* Slightly smaller to avoid edges */
+    height: 600px;
+    /* Keep fixed to avoid squeezing arcs */
+    margin-bottom: -150px;
+    /* Pull the quote section up even more */
+    margin-top: -50px;
+  }
+
+  :root {
+    --avatar-size: 64px;
+    --statement-color: #1F1F1F;
+    /* Explicitly define the color */
+  }
+}
+
+/* Orbits */
+.orbit-arc {
+  position: absolute;
+  border: 1px dashed var(--orbit-color);
+  border-radius: 50%;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 80%);
+}
+
+/* Matching the site's relative insets but scaled to our 600px visual container */
+.orbit-arc-1 {
+  inset: 0;
+}
+
+.orbit-arc-2 {
+  inset: 32px;
+}
+
+/* md:inset-8 */
+.orbit-arc-3 {
+  inset: 64px;
+}
+
+/* md:inset-16 */
+.orbit-arc-4 {
+  inset: 96px;
+}
+
+/* Added 4th */
+
+/* Central Circle - Pink Background */
+.central-circle-bg {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background-color: var(--circle-bg);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Central Image - Overflowing the circle */
+/* Central Image - Overflowing the circle with masking */
+.central-avatar-container {
+  position: absolute;
+  width: 320px;
+  /* Matches circle width */
+  height: 420px;
+  /* Taller than circle to allow head room */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: none;
+  /* Shift up so the bottom aligns with the pink circle */
+  transform: translateY(-50px);
+  overflow: hidden;
+  /* This masks the bottom shape of any child */
+  border-radius: 9999px;
+  /* Creates the oval mask */
+}
+
+.central-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Fill the oval mask */
+  animation: slideFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Avatars on Orbits */
+.avatar-orbit-item {
+  position: absolute;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+  animation: floating 3s ease-in-out infinite;
+}
+
+/* Shaking/Floating Animation */
+@keyframes floating {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  33% {
+    transform: translate(-50%, -50%) rotate(1deg) translateY(-3px);
+  }
+
+  66% {
+    transform: translate(-50%, -50%) rotate(-1deg) translateY(-6px);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(0);
+  }
+}
+
+/* Staggered animation for random feel */
+.avatar-orbit-item:nth-child(odd) {
+  animation-delay: 0.5s;
+}
+
+.avatar-orbit-item:nth-child(even) {
+  animation-delay: 1.2s;
+}
+
+.avatar-inner {
+  position: absolute;
+  inset: 4px;
+  /* Matches inset-1 (4px) */
+  border-radius: 50%;
+  border: 2px solid white;
+  overflow: hidden;
+  background-color: #EAEBE6;
+  z-index: 2;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s ease;
+}
+
+.avatar-img.grayscale {
+  filter: grayscale(100%);
+}
+
+.avatar-orbit-item.active .avatar-img {
+  filter: grayscale(0%);
+}
+
+/* Progress Ring SVG - PERFECT POSITIONING */
+.progress-svg {
+  position: absolute;
+  inset: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  transform: rotate(-90deg);
+  z-index: 5;
+  /* Above the avatar-inner */
+}
+
+.progress-circle {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* Statement Section */
+.statement-section {
+  position: relative;
+  max-width: 450px;
+  padding: 1rem 2rem;
+  z-index: 10;
+  text-align: center;
+}
+
+.quote-icon-path {
+  fill: var(--accent-color);
+}
+
+.statement-text {
+  color: var(--statement-color, #1F1F1F);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  min-height: 120px;
+}
+
+@media (max-width: 768px) {
+  .statement-section {
+    padding: 0 1.5rem;
+    max-width: 90%;
+  }
+
+  .statement-text {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    min-height: auto;
+    color: #1F1F1F !important;
+    /* Force visibility */
+  }
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-weight: 700;
+  color: #1F1F1F;
+  font-size: 1.125rem;
+}
+
+.author-title {
+  font-size: 0.9375rem;
+  color: #666;
+}
